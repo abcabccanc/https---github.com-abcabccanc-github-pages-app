@@ -1,0 +1,159 @@
+Build a private iPhone app for Japanese vocabulary study using Supabase.
+
+Important: initialize Supabase correctly.
+The app must require these config values:
+- supabaseUrl
+- supabaseAnonKey
+
+Also support these names as fallback:
+- SUPABASE_URL
+- SUPABASE_ANON_KEY
+
+Use the Supabase project root URL only.
+Correct example:
+https://uoqukwqaswunlafbsyzy.supabase.co
+Do NOT use:
+https://uoqukwqaswunlafbsyzy.supabase.co/rest/v1/
+
+Use these values in the project setup:
+- supabaseUrl = https://uoqukwqaswunlafbsyzy.supabase.co
+- supabaseAnonKey = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVvcXVrd3Fhc3d1bmxhZmJzeXp5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY4MjcxNzEsImV4cCI6MjA5MjQwMzE3MX0.47aqicIUA0aoKV56fQaigGBzJjHACbc1kGPDvxtX7CY
+
+Never use the service role key in the client app.
+
+App requirements:
+- Native iPhone app
+- Clean premium study-focused design
+- One-handed friendly UI
+- Strong Japanese typography
+- Smooth card-based review flow
+
+Authentication:
+- Email + Password with Supabase Auth
+- Persist login session
+- Show login screen when signed out
+- Show sign up screen
+- Show clear auth errors
+- Assume email confirmation may be disabled for development
+
+Database:
+Use table: public.vocab_items
+
+Columns:
+- id
+- owner_id
+- legacy_local_id
+- jp_word
+- jp_word1
+- jp_word2
+- romaji
+- zh_word
+- example_sentence
+- example_hiragana
+- example_zh
+- word_audio_text
+- sentence_audio_text
+- level
+- review_count
+- interval_days
+- memory_type
+- next_review
+- last_reviewed
+- created_at
+- updated_at
+
+Data rules:
+- Only read rows for the currently authenticated user
+- Respect Supabase RLS
+- Query rows ordered by next_review ascending for review
+- Support filtering by JLPT level
+- Support search by Japanese word and Chinese meaning
+
+Screens:
+1. Auth screen
+- Sign in
+- Sign up
+- Email
+- Password
+
+2. Home screen
+- Today due count
+- Total words
+- New count
+- Short-term count
+- Long-term count
+- Buttons:
+  - Start review
+  - Browse words
+  - Add word
+
+3. Browse screen
+- List vocabulary cards
+- Search bar
+- JLPT filter: N1 N2 N3 N4 N5
+- Tap row for details
+
+4. Word detail screen
+- Show:
+  - jp_word
+  - jp_word1
+  - jp_word2
+  - romaji
+  - zh_word
+  - example_sentence
+  - example_hiragana
+  - example_zh
+  - memory_type
+  - next_review
+  - last_reviewed
+
+5. Add word screen
+- Form fields:
+  - jp_word
+  - jp_word1
+  - jp_word2
+  - romaji
+  - zh_word
+  - example_sentence
+  - example_hiragana
+  - example_zh
+  - level
+- Insert with owner_id = current authenticated user id
+
+6. Review screen
+- Show one card at a time
+- Front side:
+  - jp_word
+  - example_sentence
+- Reveal answer on tap
+- Back side:
+  - jp_word1
+  - jp_word2
+  - romaji
+  - zh_word
+  - example_hiragana
+  - example_zh
+- Two buttons:
+  - Remembered
+  - Learning
+
+SRS logic:
+- intervals = [1, 3, 7, 14, 21, 30]
+- remembered:
+  - review_count + 1
+- learning:
+  - review_count - 2, minimum 0
+- memory_type:
+  - 0 => new
+  - 1 to 3 => short_term
+  - 4+ => long_term
+- interval_days = intervals[min(review_count, last index)]
+- next_review = today + interval_days
+- last_reviewed = today
+
+Engineering requirements:
+- Centralize Supabase initialization in one config/service file
+- If supabaseUrl or supabaseAnonKey is missing, show a clear developer-facing setup error
+- Avoid broken navigation states
+- Include loading, empty, and error states
+- Keep code modular and production-ready

@@ -1,0 +1,16 @@
+{
+  "name": "google-tts-cache-server",
+  "version": "1.0.0",
+  "description": "Small Google Cloud Text-to-Speech server with local file caching.",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "dependencies": {
+    "@google-cloud/text-to-speech": "^5.8.0",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0"
+  }
+}

@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: japanese-study-gemini-tts
+    runtime: python
+    rootDir: gemini-tts-backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: python app.py
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_TTS_MODEL
+        value: gemini-2.5-flash-preview-tts
+      - key: GEMINI_TTS_MODEL_FALLBACK
+        value: gemini-2.5-pro-preview-tts
+      - key: GEMINI_TTS_VOICE
+        value: Kore
+      - key: GEMINI_TTS_STYLE
+        value: Speak clearly and naturally in Japanese.
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: HOST
+        value: 0.0.0.0
+      - key: PORT
+        value: 10000
